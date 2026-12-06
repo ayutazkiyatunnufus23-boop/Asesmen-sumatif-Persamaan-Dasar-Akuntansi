@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Soal Ekonomi – Persamaan Dasar Akuntansi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#1b1b3a;--mut:#5b6280;--line:#e1e6f7;--a:#4f46e5;--b:#06b6d4;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--sel:#e0e7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1226;--card:#191d3a;--ink:#eef0ff;--mut:#9aa2c8;--line:#2c3260;--okb:#12351f;--nob:#3b1620;--sel:#2a2f6b;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,'Segoe UI',sans-serif;min-height:100vh}
+header{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-align:center;padding:26px 16px}
+header h1{margin:0;font-size:1.5rem;font-weight:800}header p{margin:4px 0 0;opacity:.92}
+main{max-width:820px;margin:18px auto;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 30px rgba(79,70,229,.12)}
+h2{margin:0 0 8px;font-size:1.5rem}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.btn{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer}
+.btn.alt{background:var(--card);color:var(--a);border:2px solid var(--a)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.err{color:var(--no);font-size:.9rem;margin-top:10px;min-height:1.2em}
+.hide{display:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(79,70,229,.15)}
+.bar .row{display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:8px;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--a);font-size:1.1rem}.timer.low{color:var(--no);animation:p 1s infinite}
+@keyframes p{50%{opacity:.4}}
+.prog{height:8px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--a)}.opt.on{background:var(--sel);border-color:var(--a)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:.85rem}.opt.on b{background:var(--a);color:#fff}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{background:var(--nob);border-color:var(--no)}.opt.no b{background:var(--no);color:#fff}
+.nav{display:flex;gap:10px;margin-top:8px}.nav .btn{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:16px}
+.grid button{padding:8px 0;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.grid .done{background:var(--sel);border-color:var(--a)}.grid .cur{border-color:var(--b);box-shadow:0 0 0 2px var(--b)}
+.hero{text-align:center}
+.ring{--p:0;width:170px;height:170px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--a)) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center}
+.ring strong{font-size:2.8rem;line-height:1;font-weight:800}.ring span{color:var(--mut);font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats div{border-radius:14px;padding:12px 4px;font-weight:600;font-size:.9rem}.stats b{display:block;font-size:1.6rem}
+.s1{background:var(--okb);color:var(--ok)}.s2{background:var(--nob);color:var(--no)}.s3{background:var(--line);color:var(--mut)}
+.who{color:var(--mut);margin:0}
+.rev{border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.rev h3{margin:0 0 10px;font-size:1rem}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:800;margin-left:6px}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.no{background:var(--nob);color:var(--no)}.tag.sk{background:var(--line);color:var(--mut)}
+.exp{background:var(--sel);border-radius:12px;padding:12px 14px;font-size:.95rem;margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding:26px 14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<header><h1>Latihan Soal Ekonomi</h1><p>Materi Persamaan Dasar Akuntansi</p></header>
+<main>
+<section id="s0" class="card">
+  <h2>Selamat Datang</h2>
+  <p>Isi data diri, lalu mulai mengerjakan. Waktu 45 menit, 20 soal pilihan ganda. Setelah selesai, kamu akan melihat nilai, jawaban benar/salah, dan pembahasan tiap soal.</p>
+  <label for="nm">Nama Siswa</label><input id="nm" placeholder="Nama lengkap" autocomplete="name">
+  <label for="kl">Kelas</label><input id="kl" placeholder="Contoh: X-1">
+  <label for="ab">Nomor Absen</label><input id="ab" placeholder="Contoh: 12" inputmode="numeric">
+  <div class="err" id="er" role="alert"></div>
+  <button class="btn" id="go" style="margin-top:6px">Mulai Latihan</button>
+</section>
+
+<section id="s1" class="hide">
+  <div class="bar"><div class="row"><span id="no">Soal 1 / 20</span><span>Terjawab <span id="an">0</span>/20</span><span class="timer" id="tm">45:00</span></div><div class="prog"><i id="pg"></i></div></div>
+  <div class="card">
+    <p class="q" id="qt"></p><div id="op"></div>
+    <div class="nav"><button class="btn alt" id="pv">Sebelumnya</button><button class="btn" id="nx">Selanjutnya</button></div>
+    <div class="grid" id="gr" aria-label="Navigasi soal"></div>
+    <button class="btn alt" id="fin">Selesai &amp; Lihat Nilai</button>
+  </div>
+</section>
+
+<section id="s2" class="hide">
+  <div class="card hero">
+    <p class="who" id="who"></p>
+    <div class="ring" id="rg"><div><strong id="sc">0</strong><span>dari 100</span></div></div>
+    <h2 id="msg"></h2>
+    <div class="stats"><div class="s1"><b id="cb">0</b>Benar</div><div class="s2"><b id="cs">0</b>Salah</div><div class="s3"><b id="ck">0</b>Kosong</div></div>
+    <button class="btn" onclick="location.reload()">Ulangi Latihan</button>
+  </div>
+  <div id="rv"></div>
+</section>
+</main>
+<footer>Pengembang: <b>Ayu Tazkiyatunnufus, S.Pd</b> · SMA Negeri 2 Kalianda</footer>
+
+<script>
+const Q=[
+["Persamaan dasar akuntansi yang benar adalah …",["Aset = Kewajiban + Modal","Aset = Kewajiban − Modal","Modal = Aset + Kewajiban","Kewajiban = Aset + Modal"],0,"Persamaan dasar akuntansi: Aset (Harta) = Kewajiban (Utang) + Modal (Ekuitas). Sumber harta berasal dari pihak luar (kewajiban) dan pemilik (modal)."],
+["Sebuah usaha memiliki aset Rp500.000.000 dan kewajiban Rp200.000.000. Besar modal usaha tersebut adalah …",["Rp200.000.000","Rp300.000.000","Rp500.000.000","Rp700.000.000"],1,"Modal = Aset − Kewajiban = 500.000.000 − 200.000.000 = Rp300.000.000."],
+["Modal pemilik Rp400.000.000 dan kewajiban Rp150.000.000. Besar aset adalah …",["Rp250.000.000","Rp400.000.000","Rp550.000.000","Rp650.000.000"],2,"Aset = Kewajiban + Modal = 150.000.000 + 400.000.000 = Rp550.000.000."],
+["Berikut yang termasuk kelompok aset adalah …",["Utang usaha","Piutang usaha","Utang bank","Prive"],1,"Piutang usaha adalah hak menagih kepada pelanggan sehingga termasuk aset. Utang usaha dan utang bank adalah kewajiban, sedangkan prive mengurangi modal."],
+["Yang termasuk kewajiban (liabilitas) adalah …",["Kas","Perlengkapan","Utang usaha","Peralatan"],2,"Utang usaha adalah kewajiban membayar kepada pihak lain. Kas, perlengkapan, dan peralatan adalah aset."],
+["Pemilik menyetor uang tunai Rp10.000.000 sebagai modal awal. Pengaruhnya terhadap persamaan dasar akuntansi adalah …",["Aset naik, kewajiban naik","Aset naik, modal naik","Aset turun, modal naik","Kewajiban naik, modal turun"],1,"Kas (aset) bertambah Rp10.000.000 dan modal bertambah Rp10.000.000. Kedua sisi persamaan seimbang."],
+["Dibeli perlengkapan secara tunai Rp2.000.000. Pengaruhnya adalah …",["Aset bertambah, modal bertambah","Aset bertambah, kewajiban bertambah","Satu aset naik, aset lain turun, total aset tetap","Aset turun, kewajiban turun"],2,"Perlengkapan naik Rp2.000.000 dan kas turun Rp2.000.000. Perubahan terjadi di sisi aset saja sehingga total aset tidak berubah."],
+["Dibeli peralatan secara kredit Rp5.000.000. Pengaruhnya adalah …",["Aset naik, kewajiban naik","Aset naik, modal naik","Aset turun, kewajiban naik","Aset tetap, modal turun"],0,"Peralatan (aset) naik Rp5.000.000 dan utang usaha (kewajiban) naik Rp5.000.000 karena dibeli secara kredit."],
+["Dibayar utang usaha secara tunai Rp1.000.000. Pengaruhnya adalah …",["Aset naik, kewajiban naik","Aset naik, modal turun","Aset turun, kewajiban turun","Aset turun, modal naik"],2,"Kas (aset) berkurang Rp1.000.000 dan utang usaha (kewajiban) berkurang Rp1.000.000."],
+["Diterima pendapatan jasa secara tunai Rp3.000.000. Pengaruhnya adalah …",["Aset naik, kewajiban naik","Aset naik, modal naik","Aset naik, modal turun","Aset tetap, modal naik"],1,"Kas (aset) bertambah dan pendapatan menambah modal pemilik, masing-masing Rp3.000.000."],
+["Dibayar beban gaji karyawan Rp1.500.000 secara tunai. Pengaruhnya adalah …",["Aset turun, modal turun","Aset turun, kewajiban turun","Aset naik, modal turun","Aset tetap, modal tetap"],0,"Kas (aset) berkurang Rp1.500.000 dan beban gaji mengurangi modal sebesar Rp1.500.000."],
+["Pengambilan uang kas perusahaan oleh pemilik untuk keperluan pribadi disebut prive dan akan …",["Menambah modal","Menambah kewajiban","Mengurangi modal","Menambah pendapatan"],2,"Prive adalah pengambilan harta perusahaan untuk kepentingan pribadi pemilik. Prive mengurangi modal dan mengurangi aset (kas)."],
+["Kewajiban suatu perusahaan Rp250.000.000 dan modal Rp350.000.000. Total aset perusahaan adalah …",["Rp100.000.000","Rp250.000.000","Rp350.000.000","Rp600.000.000"],3,"Aset = Kewajiban + Modal = 250.000.000 + 350.000.000 = Rp600.000.000."],
+["Aset Rp800.000.000 dan modal Rp500.000.000. Besar kewajiban adalah …",["Rp300.000.000","Rp500.000.000","Rp800.000.000","Rp1.300.000.000"],0,"Kewajiban = Aset − Modal = 800.000.000 − 500.000.000 = Rp300.000.000."],
+["Transaksi yang tidak mengubah total aset adalah …",["Pemilik menyetor modal tambahan","Membeli peralatan secara kredit","Menerima pelunasan piutang secara tunai","Menerima pendapatan tunai"],2,"Pelunasan piutang menambah kas dan mengurangi piutang dengan jumlah sama. Keduanya aset sehingga total aset tetap."],
+["Modal awal Rp100.000.000, laba usaha Rp30.000.000, dan prive Rp10.000.000. Modal akhir adalah …",["Rp90.000.000","Rp120.000.000","Rp130.000.000","Rp140.000.000"],1,"Modal akhir = Modal awal + Laba − Prive = 100.000.000 + 30.000.000 − 10.000.000 = Rp120.000.000."],
+["Aset bertambah Rp4.000.000 dan kewajiban bertambah Rp1.500.000. Perubahan modal adalah …",["Naik Rp1.500.000","Naik Rp2.500.000","Turun Rp2.500.000","Naik Rp5.500.000"],1,"Perubahan Modal = Perubahan Aset − Perubahan Kewajiban = 4.000.000 − 1.500.000 = naik Rp2.500.000."],
+["Beban listrik Rp800.000 belum dibayar. Pengaruhnya adalah …",["Aset turun, modal turun","Kewajiban naik, modal turun","Kewajiban naik, aset naik","Kewajiban turun, modal naik"],1,"Beban membuat modal berkurang Rp800.000. Karena belum dibayar, timbul utang (kewajiban) Rp800.000, sedangkan kas tidak berubah."],
+["Jasa diberikan kepada pelanggan secara kredit Rp2.500.000. Pengaruhnya adalah …",["Kas naik, modal naik","Piutang naik, modal naik","Piutang naik, kewajiban naik","Kas turun, piutang naik"],1,"Pendapatan diakui saat jasa diberikan walau belum dibayar. Piutang (aset) naik dan modal naik Rp2.500.000."],
+["Total aset Rp900.000.000. Jika kewajiban 40% dari total aset, besar modal adalah …",["Rp360.000.000","Rp450.000.000","Rp540.000.000","Rp600.000.000"],2,"Kewajiban = 40% × 900.000.000 = 360.000.000. Modal = 900.000.000 − 360.000.000 = Rp540.000.000."]
+];
+const N=Q.length,L="ABCD",$=id=>document.getElementById(id);
+let ans=Array(N).fill(-1),cur=0,left=45*60,iv,info={};
+const show=i=>["s0","s1","s2"].forEach((s,k)=>$(s).classList.toggle("hide",k!==i));
+$("go").onclick=()=>{
+  const n=$("nm").value.trim(),k=$("kl").value.trim(),a=$("ab").value.trim();
+  if(!n||!k||!a){$("er").textContent="Lengkapi nama, kelas, dan nomor absen terlebih dahulu.";return}
+  info={n,k,a};show(1);
+  $("gr").innerHTML=Q.map((_,i)=>`<button data-i="${i}">${i+1}</button>`).join("");
+  $("gr").onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;draw()}};
+  draw();iv=setInterval(tick,1000);
+};
+function tick(){left--;const m=String(Math.floor(left/60)).padStart(2,"0"),s=String(left%60).padStart(2,"0");
+  $("tm").textContent=m+":"+s;$("tm").classList.toggle("low",left<=300);if(left<=0)finish(true)}
+function draw(){
+  const q=Q[cur];$("no").textContent=`Soal ${cur+1} / ${N}`;$("qt").textContent=q[0];
+  $("op").innerHTML=q[1].map((t,i)=>`<button class="opt ${ans[cur]===i?"on":""}" data-i="${i}"><b>${L[i]}</b><span>${t}</span></button>`).join("");
+  $("op").onclick=e=>{const b=e.target.closest(".opt");if(b){ans[cur]=+b.dataset.i;draw()}};
+  const d=ans.filter(x=>x>=0).length;$("an").textContent=d;$("pg").style.width=d/N*100+"%";
+  $("pv").disabled=cur===0;$("nx").disabled=cur===N-1;
+  [...$("gr").children].forEach((b,i)=>{b.className=(ans[i]>=0?"done ":"")+(i===cur?"cur":"")});
+}
+$("pv").onclick=()=>{cur--;draw()};$("nx").onclick=()=>{cur++;draw()};
+$("fin").onclick=()=>{const k=ans.filter(x=>x<0).length;
+  if(k===0||(k>0&&window.__c)){finish(false)}else{$("fin").textContent=`Masih ${k} soal kosong. Tekan lagi untuk menyelesaikan`;window.__c=1}};
+function finish(auto){
+  clearInterval(iv);let b=0,s=0,k=0;
+  Q.forEach((q,i)=>ans[i]<0?k++:ans[i]===q[2]?b++:s++);
+  const nilai=Math.round(b/N*100);show(2);scrollTo(0,0);
+  $("who").textContent=`${info.n} · Kelas ${info.k} · Absen ${info.a}`+(auto?" · Waktu habis":"");
+  $("cb").textContent=b;$("cs").textContent=s;$("ck").textContent=k;
+  const col=nilai>=80?"var(--ok)":nilai>=60?"var(--a)":"var(--no)";$("rg").style.setProperty("--c",col);
+  let t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200);$("sc").textContent=Math.round(nilai*p);$("rg").style.setProperty("--p",nilai*p);if(p<1)requestAnimationFrame(f)})(t0);
+  $("msg").textContent=nilai>=90?"Luar biasa! Pemahamanmu sangat kuat.":nilai>=80?"Bagus sekali! Pertahankan.":nilai>=60?"Cukup baik. Pelajari pembahasan di bawah.":"Ayo belajar lagi. Baca pembahasan lalu coba ulangi.";
+  $("rv").innerHTML=Q.map((q,i)=>{const u=ans[i],ok=u===q[2],st=u<0?["sk","Kosong"]:ok?["ok","Benar"]:["no","Salah"];
+    return `<div class="rev card"><h3>Soal ${i+1}<span class="tag ${st[0]}">${st[1]}</span></h3><p class="q">${q[0]}</p>`+
+    q[1].map((t,j)=>`<div class="opt ${j===q[2]?"ok":j===u?"no":""}"><b>${L[j]}</b><span>${t}${j===q[2]?" ✓ (kunci)":j===u?" ✗ (jawabanmu)":""}</span></div>`).join("")+
+    `<div class="exp"><b>Pembahasan:</b> ${q[3]}</div></div>`}).join("");
+  if(nilai>=70)confetti();
+}
+function confetti(){const c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const P=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*3,r:4+Math.random()*5,h:Math.random()*360,w:Math.random()*2-1}));
+  let f=0;(function d(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.w;x.fillStyle=`hsl(${p.h},85%,60%)`;x.fillRect(p.x,p.y,p.r,p.r*1.6)});
+  if(++f<220)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})()}
+</script>
+</body>
+</html>
